@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Story of (Sister Name)</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Cinzel', serif;
+}
+.magic-video {
+  margin-top: 20px;
+}
+
+.magic-video video {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(255,215,120,0.5);
+}
+
+
+.hidden {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top, #2b1d0e 0%, #0c0703 65%);
+  color: #f5e6c8;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto; /* needed for magic */
+  scroll-behavior: smooth;
+
+}
+
+/* ✨ MAGIC PARTICLES — ADDED */
+.magic-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.magic-layer span {
+  position: absolute;
+  bottom: -10px;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #ffd88a, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: magicFloat linear infinite;
+}
+
+@keyframes magicFloat {
+  0%   { transform: translateY(0) scale(1); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateY(-120vh) scale(0.3); opacity: 0; }
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  padding: 28px;
+  position: relative;
+  z-index: 1; /* above magic */
+}
+
+.card {
+  background: linear-gradient(
+    rgba(40,25,10,0.92),
+    rgba(15,8,3,0.96)
+  );
+  border-radius: 26px;
+  padding: 42px 36px;
+  text-align: center;
+  box-shadow:
+    0 0 40px rgba(255,215,120,0.15),
+    0 25px 80px rgba(0,0,0,0.8);
+  animation: magicIn 0.8s ease, glowPulse 3.5s ease-in-out infinite;
+}
+
+/* ✨ SOFT ENCHANTED GLOW — ADDED */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 40px rgba(255,215,120,0.15), 0 25px 80px rgba(0,0,0,0.8); }
+  50% { box-shadow: 0 0 55px rgba(255,215,120,0.25), 0 25px 90px rgba(0,0,0,0.85); }
+}
+
+.title {
+  font-size: clamp(2.2rem, 5vw, 3.1rem);
+  margin-bottom: 18px;
+  text-shadow: 0 0 18px rgba(255,215,120,0.4);
+}
+
+.text {
+  font-size: clamp(1.15rem, 2.6vw, 1.35rem);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.quote {
+  font-style: italic;
+  opacity: 0.9;
+  margin-bottom: 22px;
+}
+
+.photo {
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.7);
+  margin-top: 10px;
+}
+
+button {
+  margin-top: 34px;
+  padding: 14px 38px;
+  font-size: 1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(#f5d28a, #c49a4a);
+  color: #2b1d0e;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(255,215,120,0.4);
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.06);
+}
+
+/* EXISTING ANIMATION — UNTOUCHED */
+@keyframes magicIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* 🎉 HARRY POTTER WISHING CAST — SIDE BY SIDE SMALL PHOTOS */
+.hp-cast img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  /* 🔥 THIS IS THE FACE FIX */
+  object-position: center top;
+
+  box-shadow: 0 0 18px rgba(255,215,120,0.6);
+  animation: wishPop 1.2s ease forwards;
+}
+
+
+.hp-cast img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(255,215,120,0.6);
+  animation: wishPop 1.2s ease forwards;
+}
+
+/* ✨ INDIVIDUAL LITTLE DOWN POSITIONING */
+.hp-cast img:nth-child(1) { transform: translateY(8px); }   /* Harry */
+.hp-cast img:nth-child(2) { transform: translateY(14px); }  /* Hermione */
+.hp-cast img:nth-child(3) { transform: translateY(10px); }  /* Ron */
+.hp-cast img:nth-child(4) { transform: translateY(18px); }  /* Dumbledore */
+
+/* ✨ POP-IN WISH ANIMATION */
+@keyframes wishPop {
+  0%   { transform: scale(0) rotate(-20deg) translateY(30px); opacity: 0; }
+  60%  { transform: scale(1.15) rotate(5deg) translateY(0); opacity: 1; }
+  100% { transform: scale(1) rotate(0) translateY(0); }
+}
+.hp-birthday {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: #ffd88a;
+  text-shadow:
+    0 0 12px rgba(255, 215, 120, 0.6),
+    0 0 25px rgba(255, 200, 90, 0.4);
+  margin-top: 30px;
+  animation: spellRise 4s ease-in-out forwards;
+}
+
+/* 🪄 SPELL-LIKE RISE & FADE */
+@keyframes spellRise {
+  0% {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px);
+  }
+}
+.spell-game {
+  margin-top: 30px;
+}
+
+.spell-btn {
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  background: linear-gradient(#ffd88a, #c49a4a);
+  color: #2b1d0e;
+  box-shadow: 0 0 25px rgba(255,215,120,0.6);
+}
+
+.spell-text {
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.spell-count {
+  margin-top: 14px;
+  font-size: 1.1rem;
+  animation: magicIn 0.6s ease;
+}
+
+video {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 18px;
+  margin-top: 20px;
+  box-shadow: 0 0 30px rgba(255,215,120,0.6);
+}
+.celebration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.confetti span {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 14px;
+  background: linear-gradient(#ffd88a, #c49a4a);
+  opacity: 0.9;
+  animation: confettiFall linear infinite;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+.balloons span {
+  position: absolute;
+  bottom: -100px;
+  width: 40px;
+  height: 55px;
+  background: radial-gradient(circle at 30% 30%, #ffd88a, #c49a4a);
+  border-radius: 50%;
+  animation: balloonRise linear infinite;
+}
+
+@keyframes balloonRise {
+  to {
+    transform: translateY(-130vh);
+    opacity: 0;
+  }
+}
+/* 🎆 FIREWORKS */
+.fireworks span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #fff, #ffd88a, transparent);
+  border-radius: 50%;
+  animation: firework 1.2s ease-out infinite;
+}
+
+@keyframes firework {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(3);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ✨ MAGIC BACKGROUND LAYER — ADDED -->
+<div class="magic-layer"></div>
+
+<div class="container">
+  <div id="screen" class="card"></div>
+</div>
+
+<script>
+/* ✨ MAGIC PARTICLES — ADDED (NO EXISTING JS TOUCHED) */
+const magicLayer = document.querySelector('.magic-layer');
+for (let i = 0; i < 45; i++) {
+  const dot = document.createElement('span');
+  dot.style.left = Math.random() * 100 + '%';
+  dot.style.animationDuration = 6 + Math.random() * 8 + 's';
+  dot.style.animationDelay = Math.random() * 10 + 's';
+  magicLayer.appendChild(dot);
+  
+}
+</script>
+
+<script>
+/* ===== YOUR ORIGINAL SCRIPT — UNCHANGED ===== */
+const screens = [
+  {
+    title: "✨ A Magical Chronicle ✨",
+    text: "Every great story begins quietly…<br>until someone extraordinary walks in.",
+    quote: "Tonight, we open a chapter that matters."
+  },
+  {
+    title: "Episode 1: Arrival",
+    text: "She didn’t arrive with noise — she arrived with presence.",
+    quote: "Some souls feel familiar instantly.",
+    photo: "photos/1.jpg"
+  },
+  {
+    title: "Episode 2: First Impression",
+    text: "Soft-spoken. Observant. Far deeper than expected.",
+    quote: "Depth never announces itself.",
+    photo: "photos/2.jpg"
+  },
+  {
+    title: "Episode 3: The Forgetful Witch 😂",
+    text: "Forgets dates, messages, sometimes entire plans.",
+    quote: "But somehow never forgets people.",
+    photo: "photos/3.jpg"
+  },
+  {
+    title: "Episode 4: A Good Soul",
+    text: "Kindness is her default spell.",
+    quote: "Being good is her quiet rebellion.",
+    photo: "photos/4.jpg"
+  },
+  {
+    title: "Episode 5: Emotional Magic",
+    text: "She understands feelings better than words.",
+    quote: "Empathy is her strongest charm.",
+    photo: "photos/5.jpg"
+  },
+  {
+    title: "Episode 6: The Low Days",
+    text: "She feels deeply. Sometimes painfully.",
+    quote: "Sensitivity is not weakness.",
+    photo: "photos/6.jpg"
+  },
+  {
+    title: "Episode 7: Phoenix Rise 🔥",
+    text: "She always comes back stronger.",
+    quote: "She doesn’t break. She transforms.",
+    photo: "photos/7.jpg"
+  },
+  {
+    title: "Episode 8: Silent Strength",
+    text: "She carries battles without asking for applause.",
+    quote: "Not everything brave is loud.",
+    photo: "photos/8.jpg"
+  },
+  {
+    title: "Episode 9: Loyalty",
+    text: "When it matters — she is there.",
+    quote: "Consistency is rare magic.",
+    photo: "photos/9.jpg"
+  },
+  {
+    title: "Episode 10: Chosen Family",
+    text: "Not blood. Something stronger.",
+    quote: "Family is who stays.",
+    photo: "photos/10.jpg"
+  },
+  {
+    title: "Episode 11: Brother’s POV",
+    text: "I never questioned her loyalty.",
+    quote: "Some people are permanent.",
+    photo: "photos/11.jpg"
+  },
+  {
+    title: "Episode 12: Sister Energy",
+    text: "Protective. Honest. Real.",
+    quote: "She guards hearts naturally.",
+    photo: "photos/12.jpg"
+  },
+  {
+    title: "Episode 13: Chaos & Care",
+    text: "A little messy. Completely genuine.",
+    quote: "Perfectly imperfect.",
+    photo: "photos/13.jpg"
+  },
+  {
+    title: "Episode 14: Safe Place",
+    text: "She feels like home.",
+    quote: "Some souls feel safe.",
+    photo: "photos/14.jpg"
+  },
+  {
+    title: "Episode 15: Trust",
+    text: "Earned quietly. Kept fiercely.",
+    quote: "Trust is sacred magic.",
+    photo: "photos/15.jpg"
+  },
+  {
+    title: "Episode 16: Brother’s Promise",
+    text: "No matter where life goes.",
+    quote: "I don’t disappear.",
+    photo: "photos/16.jpg"
+  },
+  {
+    title: "Episode 17: Sister’s Answer",
+    text: "Distance doesn’t scare her.",
+    quote: "Connection beats distance.",
+    photo: "photos/17.jpg"
+  },
+  {
+    title: "Episode 18: Forever Bond ♾️",
+    text: "Time changes things. Not this.",
+    quote: "Some bonds don’t fade.",
+    photo: "photos/18.jpg"
+  },
+  {
+    title: "Episode 19: No End Credits",
+    text: "This story keeps going.",
+    quote: "Family has no finale.",
+    photo: "photos/19.jpg"
+  },
+  {
+    title: "Episode 20: The Truth",
+    text: "She is rare. She is real.",
+    quote: "And she is loved.",
+    photo: "photos/20.jpg"
+  },
+{
+  title: "🎉 Celebration ✨",
+  text: "Happy Birthday, Sister.<br>You are family. Always.",
+  quote: "This chapter never ends.",
+  hp: true
+},
+{
+  title: "🎬 One Last Spell ✨",
+  text: "Because some magic deserves to be seen.",
+  quote: "Mischief Managed.",
+  video: "videos/birthday.mp4"
+}
+
+
+];
+
+let index = 0;
+const screen = document.getElementById("screen");
+
+function render() {
+  const s = screens[index];
+
+  screen.innerHTML = `
+    <div class="title">${s.title}</div>
+    <div class="text">${s.text}</div>
+    <div class="quote">“${s.quote}”</div>
+
+    ${
+      s.hp ? `
+        <div class="hp-cast">
+          <img src="photos/hp/harry.png">
+          <img src="photos/hp/hermione.png">
+          <img src="photos/hp/ron.png">
+          <img src="photos/hp/dumbledore.png">
+        </div>
+
+        <div class="hp-birthday">Happy Birthday, Sister ✨</div>
+
+        <div class="spell-game">
+          <p class="spell-text">Cast a spell to bless the birthday ✨</p>
+          <button class="spell-btn">🪄 Cast Spell</button>
+          <p class="spell-count"></p>
+        </div>
+      `
+      : s.video ? `
+        <video controls playsinline preload="auto">
+          <source src="${s.video}" type="video/mp4">
+        </video>
+
+        <p style="opacity:0.8; margin-top:10px; font-size:0.9rem;">
+          ▶ Tap play to watch the final spell
+        </p>
+      `
+      : s.photo ? `
+        <img src="${s.photo}" class="photo">
+      `
+      : ``
+    }
+
+    ${
+      index < screens.length - 1
+        ? `<button>Next ✨</button>`
+        : ``
+    }
+
+    ${
+      index === 21
+        ? `
+          <div class="celebration">
+            <div class="confetti"></div>
+            <div class="balloons"></div>
+            <div class="fireworks"></div>
+          </div>
+        `
+        : ``
+    }
+  `;
+  if (index === 21) {
+  setTimeout(startCelebration, 100);
+}
+
+}
+function startCelebration() {
+  const confetti = document.querySelector(".confetti");
+  const balloons = document.querySelector(".balloons");
+
+  if (!confetti || !balloons) return;
+
+  confetti.innerHTML = "";
+  balloons.innerHTML = "";
+
+  // 🎊 CONFETTI
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement("span");
+    c.style.left = Math.random() * 100 + "%";
+    c.style.animationDuration = 3 + Math.random() * 4 + "s";
+    confetti.appendChild(c);
+  }
+
+  // 🎈 BALLOONS
+  for (let i = 0; i < 10; i++) {
+    const b = document.createElement("span");
+    b.style.left = Math.random() * 100 + "%";
+    b.style.animationDuration = 6 + Math.random() * 6 + "s";
+    balloons.appendChild(b);
+  }
+}
+function startCelebration() {
+  const confetti = document.querySelector(".confetti");
+  const balloons = document.querySelector(".balloons");
+  const fireworks = document.querySelector(".fireworks");
+
+  if (!confetti || !balloons || !fireworks) return;
+
+  confetti.innerHTML = "";
+  balloons.innerHTML = "";
+  fireworks.innerHTML = "";
+
+  // 🎊 CONFETTI LOOP
+  for (let i = 0; i < 50; i++) {
+    const c = document.createElement("span");
+    c.style.left = Math.random() * 100 + "%";
+    c.style.animationDuration = 3 + Math.random() * 4 + "s";
+    confetti.appendChild(c);
+  }
+
+  // 🎈 BALLOONS LOOP
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement("span");
+    b.style.left = Math.random() * 100 + "%";
+    b.style.animationDuration = 6 + Math.random() * 6 + "s";
+    balloons.appendChild(b);
+  }
+
+  // 🎆 FIREWORKS LOOP
+  for (let i = 0; i < 8; i++) {
+    const f = document.createElement("span");
+    f.style.left = Math.random() * 100 + "%";
+    f.style.top = Math.random() * 50 + "%";
+    f.style.animationDelay = Math.random() * 1.5 + "s";
+    fireworks.appendChild(f);
+  }
+}
+if (index === 21) {
+  setTimeout(startCelebration, 100);
+
+  // 🔁 LOOP EVERY 4 SECONDS
+  if (!window.celebrationLoop) {
+    window.celebrationLoop = setInterval(startCelebration, 4000);
+  }
+} else {
+  clearInterval(window.celebrationLoop);
+  window.celebrationLoop = null;
+}
+function playCelebrationSound() {
+  const audio = document.getElementById("celebrationSound");
+  if (!audio) return;
+
+  audio.currentTime = 0;
+  audio.play().catch(() => {});
+}
+
+function stopCelebrationSound() {
+  const audio = document.getElementById("celebrationSound");
+  if (!audio) return;
+
+  audio.pause();
+  audio.currentTime = 0;
+}
+if (index === 21) {
+  setTimeout(startCelebration, 100);
+  playCelebrationSound();
+
+  if (!window.celebrationLoop) {
+    window.celebrationLoop = setInterval(startCelebration, 4000);
+  }
+} else {
+  clearInterval(window.celebrationLoop);
+  window.celebrationLoop = null;
+  stopCelebrationSound();
+}
+
+
+let spellCount = 0;
+
+document.addEventListener("click", e => {
+
+  // 🪄 SPELL BUTTON
+  if (e.target.classList.contains("spell-btn")) {
+    e.stopPropagation();
+
+    spellCount++;
+    const out = document.querySelector(".spell-count");
+
+    if (spellCount < 1) {
+      out.innerHTML = `✨ Spell ${spellCount} cast successfully!`;
+    } else {
+      out.innerHTML = `🎉 Magic Complete!`;
+      e.target.disabled = true;
+
+      // 👉 MOVE TO NEXT SLIDE (VIDEO)
+      // 👉 MOVE TO VIDEO SLIDE IMMEDIATELY (same click)
+index++;
+render();
+
+e.stopImmediatePropagation();
+
+
+// 🎬 PLAY VIDEO — still inside user gesture
+const vid = document.getElementById("finalVideo");
+if (vid) {
+  vid.muted = true;   // REQUIRED for autoplay
+}
+
+    }
+    return;
+  }
+
+  // ▶️ TAP ANYWHERE → NEXT SLIDE
+ // ▶️ TAP ANYWHERE → NEXT SLIDE
+// 🚫 BUT NOT ON VIDEO SLIDE
+// ▶️ TAP ANYWHERE → NEXT SLIDE (EXCEPT VIDEO)
+if (!screens[index].video && index < screens.length - 1) {
+  index++;
+  render();
+}
+
+
+});
+
+
+/* 🚀 INITIAL LOAD */
+render();
+
+
+</script>
+<audio id="celebrationSound" preload="auto">
+  <source src="sounds/celebration.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
